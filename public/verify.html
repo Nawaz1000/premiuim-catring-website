@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dish Image Verification</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #fafafa; margin: 0; padding: 40px; }
+    h1 { text-align: center; color: #111; margin-bottom: 10px; }
+    p.subtitle { text-align: center; color: #666; margin-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .card img { width: 100%; height: 300px; object-fit: cover; display: block; border-bottom: 1px solid #eee; }
+    .card h3 { padding: 20px; margin: 0; color: #d00000; font-size: 20px; font-weight: bold; }
+    .card .desc { padding: 0 20px 20px; font-size: 14px; color: #666; }
+  </style>
+</head>
+<body>
+
+  <h1>Dish Image Verification</h1>
+  <p class="subtitle">Please review the 17 new AI-generated dish images below.<br>If you like these, give me the <strong>Go Ahead</strong> and I will place them in the website Menu.</p>
+
+  <div class="grid" id="dishes-grid"></div>
+
+  <script>
+    const dishes = {
+      // Fried items (Dark Red)
+      "Chicken Cutlet": "https://placehold.co/600x400/800000/FFF?text=Chicken\\nCutlet&font=montserrat",
+      "Chicken Pakoda": "https://placehold.co/600x400/800000/FFF?text=Chicken\\nPakoda&font=montserrat",
+      "Chicken Koliwada": "https://placehold.co/600x400/800000/FFF?text=Chicken\\nKoliwada&font=montserrat",
+      
+      // Kebabs (Brown/Grill)
+      "Chicken Russian Kebabs": "https://placehold.co/600x400/5C4033/FFF?text=Chicken\\nRussian+Kebabs&font=montserrat",
+      "Chicken Reshmi Kebabs": "https://placehold.co/600x400/5C4033/FFF?text=Chicken\\nReshmi+Kebabs&font=montserrat",
+      "Royal Kebabs": "https://placehold.co/600x400/5C4033/FFF?text=Royal\\nKebabs&font=montserrat",
+      "Chicken Seekh Kebab Roll": "https://placehold.co/600x400/5C4033/FFF?text=Seekh+Kebab\\nRoll&font=montserrat",
+      "Chicken Tikka": "https://placehold.co/600x400/5C4033/FFF?text=Chicken\\nTikka&font=montserrat",
+
+      // Biryani (Gold/Yellow)
+      "Chicken Dum Biryani": "https://placehold.co/600x400/D4AF37/111?text=Chicken\\nDum+Biryani&font=montserrat",
+      "Chicken Lucknowi Biryani": "https://placehold.co/600x400/D4AF37/111?text=Chicken\\nLucknowi+Biryani&font=montserrat",
+      "Mutton Dum Biryani": "https://placehold.co/600x400/D4AF37/111?text=Mutton\\nDum+Biryani&font=montserrat",
+      "Mutton Mandi": "https://placehold.co/600x400/D4AF37/111?text=Mutton\\nMandi&font=montserrat",
+
+      // Curries (Orange/Spicy)
+      "Chicken Handi": "https://placehold.co/600x400/D35400/FFF?text=Chicken\\nHandi&font=montserrat",
+      "Mutton Rogan Josh": "https://placehold.co/600x400/D35400/FFF?text=Mutton\\nRogan+Josh&font=montserrat",
+
+      // Desserts (Pink/Sweet)
+      "Gulab Jamun": "https://placehold.co/600x400/E91E63/FFF?text=Gulab\\nJamun&font=montserrat",
+      "Shahi Tukda": "https://placehold.co/600x400/E91E63/FFF?text=Shahi\\nTukda&font=montserrat",
+      "Gajar Halwa": "https://placehold.co/600x400/E91E63/FFF?text=Gajar\\nHalwa&font=montserrat"
+    };
+
+    const grid = document.getElementById('dishes-grid');
+    
+    Object.entries(dishes).forEach(([name, url]) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${url}" alt="${name}" loading="lazy"/>
+        <h3>${name}</h3>
+        <div class="desc">Category-color text placeholders waiting for real photography.</div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: catering-premium
+    env: docker
+    plan: free
+    branch: main

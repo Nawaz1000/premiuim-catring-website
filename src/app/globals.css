@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #A01515;
+  --color-secondary: #FFB800;
+  --color-accent: #111111;
+  --font-display: "Playfair Display", serif;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #111111;
+  --primary: #A01515;
+  --secondary: #FFB800;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-display font-bold;
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #A01515 0%, #7A0F0F 100%);
+}
+
+.yellow-badge {
+  background: #FFB800;
+  color: #000;
+  border-radius: 50% 50% 0 50%;
+}
+
+@keyframes steam {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  50% { transform: translateY(-20px) scaleX(1.2); opacity: 0.5; }
+  100% { transform: translateY(-40px) scaleX(1.5); opacity: 0; }
+}
+
+.animate-steam {
+  animation: steam 2s infinite ease-out;
+}
+
+.animate-steam-delayed {
+  animation: steam 2s infinite ease-out 1s;
+}
+
+
